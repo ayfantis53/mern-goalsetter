@@ -84,19 +84,22 @@ deploy:
 # script:
 #   - docker run -e CI=true ayfantis53/multi-client npm test
 
-# # 4. --  Deployment configuration for Elastic Kubernetes Service -- #
+# # # 4. --  Actions to perform only if the test script succeeds -- #
+# # after_success: 
+# #   # Build Images.
+# #   - docker build -t ayfantis53/mern-goalsetter-client:latest -t ayfantis53/mern-goalsetter-client:$SHA -f ./client/Dockerfile ./client
+# #   - docker build -t ayfantis53/mern-goalsetter-server:latest -t ayfantis53/mern-goalsetter-server:$SHA -f ./server/Dockerfile ./server
+
+# #   - docker push ayfantis53/mern-goalsetter-client:latest
+# #   - docker push ayfantis53/mern-goalsetter-server:latest
+
+# #   - docker push ayfantis53/mern-goalsetter-client:$SHA
+# #   - docker push ayfantis53/mern-goalsetter-server:$SHA
+
+# # 5. --  Deployment configuration for Elastic Kubernetes Service -- #
 # deploy:
 #   provider: script                  # Use the custom script provider for arbitrary commands
 #   script:
-#     # - docker build -t ayfantis53/mern-goalsetter-client:latest -t ayfantis53/mern-goalsetter-client:$SHA -f ./client/Dockerfile ./client
-#     # - docker build -t ayfantis53/mern-goalsetter-server:latest -t ayfantis53/mern-goalsetter-server:$SHA -f ./server/Dockerfile ./server
-
-#     # - docker push ayfantis53/mern-goalsetter-client:latest
-#     # - docker push ayfantis53/mern-goalsetter-server:latest
-
-#     # - docker push ayfantis53/mern-goalsetter-client:$SHA
-#     # - docker push ayfantis53/mern-goalsetter-server:$SHA
-
 #     # Start EKS cluster.
 #     - echo "starting"
 #     - aws eks --region us-east-2 describe-cluster --name eks-cluster --query cluster.status
@@ -115,4 +118,4 @@ deploy:
 
 #     - echo "done"
 #   on:                               # .travis.yml file configured to build only on the master branch 
-#     branch: master     
+#     branch: master
