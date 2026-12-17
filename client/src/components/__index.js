@@ -1,4 +1,16 @@
+/**
+ * @fileoverview Barrel file for centralizing and re-exporting UI components.
+ * Allows cleaner imports across the application (e.g., `import { Header, Spinner } from './components'`).
+ */
+
+// Form & Input Components.
 export { default as GoalForm } from './GoalForm';
+
+// Display & Data Components.
 export { default as GoalItem } from './GoalItem';
-export { default as Header   } from './Header';
-export { default as Spinner  } from './Spinner';
+
+// Layout & Navigation Components.
+export { default as Header } from './Header';
+
+// Feedback & Utility Components.
+export { default as Spinner } from './Spinner';

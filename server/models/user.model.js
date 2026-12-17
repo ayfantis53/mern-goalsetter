@@ -1,12 +1,13 @@
 // npm installs
 import mongoose from 'mongoose';
 
-
-/** -------------------------------------------------------------------------------------------
- *  All Users schema for Mongo
- ** ----------------------------------------------------------------------------------------- */
-
-// assign the Mongoose Schema constructor function and create a new schema object.
+/**
+ * * Represents a User in the application.
+ * @typedef {Object} userSchema
+ * @property {string} name     - Display name shown in the UI.
+ * @property {string} email    - Primary contact and login email.
+ * @property {string} password - Hashed password string (never store plain text).
+ */
 const userSchema = mongoose.Schema(
     {
         name: {

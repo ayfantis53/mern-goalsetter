@@ -6,9 +6,11 @@
 #  | |___| | |  __/ | | | |_ 
 #   \____|_|_|\___|_| |_|\__|                            
 #
+#
 # CLIENT
 #
 # https://github.com/ayfantis53/mern-goalsetter/blob/master/client/Dockerfile
+
 
 ############################################################################################
 # Node Building Layer
@@ -19,6 +21,7 @@
 # ============================================
 # Stage 1: Builder
 # ============================================
+
 # Use the official Node.js runtime as the parent image.
 # This provides the necessary environment to run a Node.js application.
 FROM node:latest AS builder
@@ -44,6 +47,7 @@ RUN npm run build
 # ============================================
 # Stage 2: Add Igress
 # ============================================
+
 # Use the official Nginx base image
 # Using an official image ensures you get all necessary Nginx setup and entrypoint scripts.
 FROM nginx

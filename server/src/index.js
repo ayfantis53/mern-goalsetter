@@ -1,3 +1,8 @@
+/**
+ * Main server entry point for the MERN application.
+ * Configures middleware, connects to MongoDB, and initializes routes.
+ */
+
 // npm installs
 import cors     from 'cors';
 import dotenv   from 'dotenv';
@@ -10,26 +15,23 @@ import goalRoutes    from '../routes/goals.routes.js';
 import errorHandler  from '../middleware/errorMiddleware.js';
 
 
-// returns an object of parsed .env file.
-dotenv.config();
+dotenv.config();    // returns an object of parsed .env file.
 
-// inititalize express.
-const app  = express();
-// set port.
-const port = process.env.PORT || 5000;
 
-// Middleware.
-// Needs to be above app.use routes
-app.use(cors());
+const app  = express();                 // inititalize express.
+const port = process.env.PORT || 5000;  // set port.
+
+// Middleware setup (Needs to be above app.use routes).
+app.use(cors());                        // Enable Cross-Origin Resource Sharing.
 app.use(errorHandler);
-app.use(express.json());
+app.use(express.json());                // Parse incoming JSON payloads.
 app.use(express.urlencoded({ extended: false }));
 
-// routes to databases.
+// Route setup to databases.
 app.use('/api/goals', goalRoutes);
 app.use('/api/users', userRoutes);
 
-// Connect to database and port.
+// Start the server & connect to database, PORT.
 app.listen(port, () => {
     console.log(`Server started on Port: ${port}`);
     connectDB();

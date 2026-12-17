@@ -5,9 +5,11 @@ import asyncHandler from 'express-async-handler';
 import Goal from '../models/goal.model.js';
 
 
-/* @DESC   get all existing Goals -----------------------------------------------------------------------
-*  @ROUTE  GET api/goals/
-*  @ACCESS public  -------------------------------------------------------------------------------------*/
+/** --------------------------------------------------------------------------
+ * @route   GET /api/goals
+ * @desc    Fetch all existing Goals.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const getGoals = asyncHandler(async(req, res) => {
     // Get all goals in database.
     const goals = await Goal.find({ user: req.user.id });
@@ -15,9 +17,12 @@ export const getGoals = asyncHandler(async(req, res) => {
     res.status(200).json(goals);
 });
 
-/* @DESC   Create a new Goal ----------------------------------------------------------------------------
-*  @ROUTE  POST api/goals/add/
-*  @ACCESS public  -------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST api/goals/add/
+ * @desc    Create a new Goal.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const setGoal = asyncHandler(async(req, res) => {
     // Make sure user not entering empty text.
     if (!req.body.text) {
@@ -30,9 +35,12 @@ export const setGoal = asyncHandler(async(req, res) => {
     res.status(200).json(goal);
 });
 
-/* @DESC   Update a Goal --------------------------------------------------------------------------------
-*  @ROUTE  PUT api/goals/:id/
-*  @ACCESS private ------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   PUT api/goals/:id/
+ * @desc    Update a Goal.
+ * @access  Private
+ * -------------------------------------------------------------------------- */
 export const updateGoal = asyncHandler(async(req, res) => {
     // Make sure goal is valid.
     const goal = await Goal.findById(req.params.id);
@@ -57,9 +65,12 @@ export const updateGoal = asyncHandler(async(req, res) => {
     res.status(200).json(updatedGoal);
 });
 
-/* @DESC   Delete a Goal --------------------------------------------------------------------------------
-*  @ROUTE  DELETE api/goals/:id/
-*  @ACCESS private ------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   DELETE api/goals/:id/
+ * @desc    Delete a Goal.
+ * @access  Private
+ * -------------------------------------------------------------------------- */
 export const deleteGoal = asyncHandler(async(req, res) => {
     // Make sure goal is valid.
     const goal = await Goal.findById(req.params.id);

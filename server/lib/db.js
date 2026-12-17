@@ -4,7 +4,8 @@ import colors   from 'colors';
 
 
 /**
- * Connects us to our Mongo Atlas Database and if it fails, it tells us why
+ * Database Connection:
+*  Ensure MONGO_URI is properly set in your .env file before starting.
  * @return void
  */
 export const connectDB = async () => {

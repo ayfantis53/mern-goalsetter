@@ -5,7 +5,6 @@ import { useNavigate              } from 'react-router';
 import { FaUser                   } from 'react-icons/fa';
 import { toast                    } from 'react-toastify';
 
-
 // project imports
 import { Spinner } from '../components/__index.js';
 import { register, reset } from '../actions/auth/authSlice';
