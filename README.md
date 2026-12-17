@@ -20,25 +20,25 @@
 ### 2. Initializing project folders and dependencies.
 - **FrontEnd Client**
     ```bash
-    # Create Frontend Folders
+    # Create Frontend Folders.
     cd client && npx create-react-app .
 
-    # Download dependencies
+    # Download dependencies.
     npm i axios react-router-dom react-icons react-toastify react-redux @reduxjs/toolkit
     ```
 
 - **Backend Server**
     ```bash
-    # Create Backend Folders
+    # Create Backend Folders.
     cd server && npm init -y
 
-    # Download dependencies
+    # Download dependencies.
     npm i colors express cors mongoose dotenv bcryptjs jsonwebtoken express-async-handler
     npm install -g nodemon
     ```
 
 ### 3. Setting up MongoAtlas DB.
-- Navigate to **[https://cloud.mongodb.com/]** and login.
+- Navigate to [Mongo-atlas](https://cloud.mongodb.com/) and login.
 - Go to **Clusters -> Collections -> Add my own data -> Create Collection**.
 
 ### 4. Setting up Docker.
@@ -57,9 +57,9 @@
     ```
    
 ### 5. Connecting to Database.
-- Go to **Clusters -> Connect -> MongoDB** for VS Code.
-- Copy uri into var **<ATLAS_URI>** in .env file with extension [goalSetter?retryWrites=true&w=majority]
-- In **[k8s/secret.yml]** need to update the **<data.DBPASSWORD>** to base-encoded64 **<ATLAS_URI>**
+- Go to **Clusters** -> **Connect** -> **MongoDB** for VS Code.
+- Copy uri into var *`ATLAS_URI`* in .env file with extension *`/exerTracker?retryWrites=true&w=majority`*
+- In **`k8s/secret.yml`** need to update the *`data.DBPASSWORD`* to base-encoded64 *`ATLAS_URI`*
     ```bash
     # output of this command is the value of the secret. 
     echo -n "${WORD}" | base64
@@ -111,7 +111,7 @@
 
 ### 4. Running project K8s.
 - Initiate K8s.
-    * Create repos **[mern-goalsetter-client]** and **[mern-goalsetter-server]** in Dockerhub before pushing images there. 
+    * Create repos `mern-goalsetter-client` and `mern-goalsetter-server` in Dockerhub before pushing images there. 
         - Need images in Dockerhub because thats where Kubernetes manifest files pull it from.
     * **Change routes in [./server/src/index.js]**
         - `line 26`: take out the `"/api"`

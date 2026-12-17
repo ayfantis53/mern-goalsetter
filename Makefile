@@ -12,6 +12,7 @@
 HUB_USERNAME?="ayfantis53"
 CLIENT_TARGET="${HUB_USERNAME}/mern-goalsetter-client"
 SERVER_TARGET="${HUB_USERNAME}/mern-goalsetter-server"
+NGINX_TARGET?="${HUB_USERNAME}/mern-goalsetter-nginx"
 
 
 # ===========
@@ -80,7 +81,7 @@ k8s-run:
 	kubectl delete -A ValidatingWebhookConfiguration ingress-nginx-admission && \
 	kubectl apply -f k8s/
 # stop k8s cluster.
-k8s-run:
+k8s-stop:
 	kubectl delete -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.2/deploy/static/provider/cloud/deploy.yaml && \
 	kubectl delete -f k8s/
 
@@ -99,4 +100,4 @@ clean:
 	git clean -fdX
 
 clean-docker:
-	docker rmi ${CLIENT_TARGET} ${SERVER_TARGET}
+	docker rmi ${CLIENT_TARGET} ${SERVER_TARGET} ${NGINX_TARGET}
