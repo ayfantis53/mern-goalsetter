@@ -20,7 +20,7 @@ const goalSchema = mongoose.Schema({
         required: [true, 'Please add a text value'],
     }
 }, {
-    timestamps:   true,
+    timestamps:   true,       // Automatically add 'createdAt' and 'updatedAt' fields.
 });
 
 // create a model using schema definition.

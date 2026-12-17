@@ -16,14 +16,14 @@ const router = express.Router();
 
 /**
  * @route   POST /api/users
- * @desc    Create a new User
+ * @desc    Create a new User.
  * @body    { title: String (required), description: String }
  */
 router.route('/').post(registerUser);
 
 /**
  * @route   POST /api/users/login
- * @desc    Create a new User
+ * @desc    Sign in User.
  * @access  Private (Requires JWT)
  */
 router.route('/login').post(loginUser);

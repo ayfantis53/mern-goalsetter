@@ -24,7 +24,7 @@ const userSchema = mongoose.Schema(
             required: [true, 'Please add a password'],
         },
     }, {
-        timestamps:   true,
+        timestamps:   true,       // Automatically add 'createdAt' and 'updatedAt' fields.
     }
 );
 
