@@ -7,9 +7,11 @@ import User from '../models/user.model.js';
 import generateToken from '../lib/userToken.js';
 
 
-/* @DESC   Register a new User---------------------------------------------------------------------------
-*  @ROUTE  POST api/users/
-*  @ACCESS public -------------------------------------------------------------------------------------*/
+/** --------------------------------------------------------------------------
+ * @route   POST api/users/
+ * @desc    Register a new User.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const registerUser = asyncHandler(async(req, res) => {
     // Validate all fields are in request.
     const { name, email, password } = req.body;
@@ -41,9 +43,12 @@ export const registerUser = asyncHandler(async(req, res) => {
     }
 });
 
-/* @DESC   Authenticate a User --------------------------------------------------------------------------
-*  @ROUTE  POST api/users/login
-*  @ACCESS public -------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST api/users/login
+ * @desc    Authenticate a User.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const loginUser = asyncHandler(async(req, res) => {
     // Make sure user and email combo exist in db.
     const { email, password } = req.body;
@@ -62,9 +67,12 @@ export const loginUser = asyncHandler(async(req, res) => {
     }
 });
 
-/* @DESC   Get user data --------------------------------------------------------------------------------
-*  @ROUTE  GET api/users/me
-*  @ACCESS private ------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   GET api/users/me
+ * @desc    Get user data.
+ * @access  Private
+ * -------------------------------------------------------------------------- */
 export const getMe = asyncHandler(async(req, res) => {
     res.status(200).json(req.user);
 });

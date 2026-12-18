@@ -1,17 +1,15 @@
-## Getting Started with Exercise-Tracker App
+## MERN-GOALSETTER
+
 
 ### This project was created in reference to: 
-- **Learn The MERN Stack** - Express & MongoDB Rest API
-    > [https://www.youtube.com/watch?v=-0exw-9YJBo&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=1]
-- **Learn The MERN Stack** - JWT Authentication
-    > [https://www.youtube.com/watch?v=enopDSs3DRw&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=2]
-- **Learn The MERN Stack** - Frontend Authentication | Redux Toolkit
-    > [https://www.youtube.com/watch?v=mvfsC66xqj0&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=3]
-- **Learn The MERN Stack** - Redux Goals & Deply
-    > [https://www.youtube.com/watch?v=UXjMo25Nnvc&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=4]
+- **Learn The MERN Stack** - [Express & MongoDB Rest API](https://www.youtube.com/watch?v=-0exw-9YJBo&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=1)
+- **Learn The MERN Stack** - [JWT Authentication](https://www.youtube.com/watch?v=enopDSs3DRw&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=2)
+- **Learn The MERN Stack** - [Frontend Authentication | Redux Toolkit](https://www.youtube.com/watch?v=mvfsC66xqj0&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=3)
+- **Learn The MERN Stack** - [Redux Goals & Deply](https://www.youtube.com/watch?v=UXjMo25Nnvc&list=PLillGF-RfqbbQeVSccR9PGKHzPJSWqcsm&index=4)
 
+
+## Setting up Mern-GoalSetter App
 -----------------------------------------------------------------------------------------------------------------
-## Setting up Exercise-Tracker App
 
 ### 1. Dependencies.
 - **Node.js**
@@ -20,53 +18,70 @@
 - **DockerDesktop (Enable Kubernetes)**
 
 ### 2. Initializing project folders and dependencies.
-#### **FrontEnd Client**
-```bash
-# Create Frontend Folders
-cd client && npx create-react-app .
-# Download dependencies
-npm i axios react-router-dom react-icons react-toastify react-redux @reduxjs/toolkit
-```
+- **FrontEnd Client**
+    ```bash
+    # Create Frontend Folders.
+    cd client && npx create-react-app .
 
-#### **Backend Server**
-```bash
-# Create Backend Folders
-cd server && npm init -y
-# Download dependencies
-npm i colors express cors mongoose dotenv bcryptjs jsonwebtoken express-async-handler \
-&& npm install -g nodemon
-```
+    # Download dependencies.
+    npm i axios react-router-dom react-icons react-toastify react-redux @reduxjs/toolkit
+    ```
+
+- **Backend Server**
+    ```bash
+    # Create Backend Folders.
+    cd server && npm init -y
+
+    # Download dependencies.
+    npm i colors express cors mongoose dotenv bcryptjs jsonwebtoken express-async-handler
+    npm install -g nodemon
+    ```
 
 ### 3. Setting up MongoAtlas DB.
-- Navigate to **[https://cloud.mongodb.com/]** and login.
+- Navigate to [Mongo-atlas](https://cloud.mongodb.com/) and login.
 - Go to **Clusters -> Collections -> Add my own data -> Create Collection**.
 
 ### 4. Setting up Docker.
 - Login.
-```bash 
-docker login -u ${username} 
-```
+    ```bash 
+    docker login -u ${USERNAME} 
+    ```
 - Docker cleanup commands.
-```bash 
-docker rm -f $(docker ps -aq)
-docker image prune --all --force
-docker system prune
-```
+    ```bash
+    # Remove all running containers.
+    docker rm -f $(docker ps -aq)
+
+    # Remove all non-used images.
+    docker image prune --all --force
+    docker system prune
+    ```
    
 ### 5. Connecting to Database.
-- Go to **Clusters -> Connect -> MongoDB** for VS Code.
-- Copy uri into var **<ATLAS_URI>** in .env file with extension [goalSetter?retryWrites=true&w=majority]
-- In **[k8s/secret.yml]** need to update the **<data.DBPASSWORD>** to base-encoded64 **<ATLAS_URI>**
+- Go to **Clusters** -> **Connect** -> **MongoDB** for VS Code.
+- Copy uri into var *`ATLAS_URI`* in .env file with extension *`/exerTracker?retryWrites=true&w=majority`*
+- In **`k8s/secret.yml`** need to update the *`data.DBPASSWORD`* to base-encoded64 *`ATLAS_URI`*
     ```bash
     # output of this command is the value of the secret. 
     echo -n "${WORD}" | base64
     ``` 
 
+## Running Tests
 -----------------------------------------------------------------------------------------------------------------
-## Running Exercise-Tracker App locally
+- Unit tests:
+    ```bash
+    # Go into client directory.
+    cd client
+
+    # Run npm tests.
+    npm test
+    ```
+
+
+## Running Mern-GoalSetter App locally
+-----------------------------------------------------------------------------------------------------------------
 
 ### 1. Debugging.
-- **<Shift + Ctrl + J> to open browser console for debugging.**
+- **<Shift + Ctrl + J>** to open browser console for debugging.
     ```bash
     npm ls react
     npm cache clean --force
@@ -74,66 +89,86 @@ docker system prune
     ```
 
 ### 2. Running project manually.
-- **Open two terminals.**
+- Open two terminals.
     ```bash
+    # Start server first since it gives data to client.
     cd server && npm start
+
+    # Start client (frontend).
     cd client && npm start
     ```
 
 ### 3. Running project Docker.
-- **Run project.**
-    * On windows machine open DockerDesktop.
-    * navigate to **[http://localhost:3050/]** in browser after running compose.
-        ```bash
-        docker-compose -f docker-compose.dev.yml up --detach
-        docker-compose -f docker-compose.dev.yml down
-        ```
+- On windows machine open DockerDesktop.
+- navigate to [localhost:3050](http://localhost:3050/) in browser after running compose.
+    ```bash
+    # spin up containers and detach from that terminal so you dont get your terminal tied up.
+    docker-compose -f docker-compose.dev.yml up --detach
+
+    # spin down all containers you brought up.
+    docker-compose -f docker-compose.dev.yml down
+    ```
 
 ### 4. Running project K8s.
-#### Initiate K8s.
-- Create repos **[mern-goalsetter-client]** and **[mern-goalsetter-server]** in Dockerhub before pushing images there. Need images in Dockerhub because thats where Kubernetes manifest files pull it from.
-- **Change routes in [./server/src/index.js]**
-    * `line 26`: take out the "/api"
-    * `line 27`: take out the "/api"
-- **Build Images.**
-    ```bash
-    docker build -t ayfantis53/mern-goalsetter-client ./client
-    docker build -t ayfantis53/mern-goalsetter-server ./server
-    ```
-- **Push to Dockerhub.**
-    ```bash
-    docker push ayfantis53/mern-goalsetter-client
-    docker push ayfantis53/mern-goalsetter-server
-    ```
-#### Run project.
-- **Navigate to [127.0.0.1:80] in browser.**
-```bash
-# Apply Ingress Controller from Kubernetes.
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.2/deploy/static/provider/cloud/deploy.yaml
-# Get rid of this validating webhook or our ingress service will not build. 
-kubectl delete -A ValidatingWebhookConfiguration ingress-nginx-admission 
-# Apply our Deployment files.
-kubectl apply -f k8s/
-```
+- Initiate K8s.
+    * Create repos `mern-goalsetter-client` and `mern-goalsetter-server` in Dockerhub before pushing images there. 
+        - Need images in Dockerhub because thats where Kubernetes manifest files pull it from.
+    * **Change routes in [./server/src/index.js]**
+        - `line 26`: take out the `"/api"`
+        - `line 27`: take out the `"/api"`
+    * **Build Images.**
+        ```bash
+        # Build client Image.
+        docker build -t ayfantis53/mern-goalsetter-client ./client
 
-#### Take down project.
-```bash
-# Take down Ingress
-kubectl delete -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.2/deploy/static/provider/cloud/deploy.yaml
-# Take down local manifests
-kubectl delete -f k8s/
-```
+        # Build server Image.
+        docker build -t ayfantis53/mern-goalsetter-server ./server
+        ```
+    * **Push to Dockerhub.**
+        ```bash
+        # Push client to dockerhub.
+        docker push ayfantis53/mern-goalsetter-client
 
-#### Debug K8 project.
-```bash
-# Check status of all pods
-kubectl get pods
-# Get more detail on specific pod
-kubectl describe pod ${pod-name}
-```
+        # Push server to dockerhub.
+        docker push ayfantis53/mern-goalsetter-server
+        ```
+- Run project.
+    * **Navigate to [127.0.0.1:80 ](127.0.0.1:80) in browser.**
+        ```bash
+        # Apply Ingress Controller from Kubernetes.
+        kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.2/deploy/static/provider/cloud/deploy.yaml
 
+        # Get rid of this validating webhook or our ingress service will not build. 
+        kubectl delete -A ValidatingWebhookConfiguration ingress-nginx-admission 
+
+        # Apply our Deployment files.
+        kubectl apply -f k8s/
+        ```
+
+- Take down project.
+    * Kubernetes commands:
+        ```bash
+        # Take down Ingress.
+        kubectl delete -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.2/deploy/static/provider/cloud/deploy.yaml
+
+        # Take down local manifests.
+        kubectl delete -f k8s/
+        ```
+
+- Debug K8 project.
+    * Kubernetes commands:
+        ```bash
+        # Check status of all pods.
+        kubectl get pods
+
+        # Get more detail on specific pod.
+        kubectl describe pod ${POD_NAME}
+        ```
+
+
+## Running Mern-GoalSetter App in Cloud (AWS)
 -----------------------------------------------------------------------------------------------------------------
-## Running Exercise-Tracker App in Cloud (AWS)
+
 ### 1. Travis CI Setup.
 - [https://app.travis-ci.com/]
     * click **"ayfantis53/mern-goalsetter" -> More Options -> Settings**.

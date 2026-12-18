@@ -2,10 +2,12 @@
 import mongoose from "mongoose";
 
 
-/** -------------------------------------------------------------------------------------------
- *  All Goal schema for Mongo
- ** ----------------------------------------------------------------------------------------- */
-
+/**
+ * Represents a single goal entry created by a user.
+ * @typedef {Object} goalSchema
+ * @property {string} user - The unique ID or username of the user who created the goal.
+ * @property {string} text - The descriptive text or content of the goal entry.
+ */
 // assign the Mongoose Schema constructor function and create a new schema object.
 const goalSchema = mongoose.Schema({
     user: {
@@ -18,7 +20,7 @@ const goalSchema = mongoose.Schema({
         required: [true, 'Please add a text value'],
     }
 }, {
-    timestamps:   true,
+    timestamps:   true,       // Automatically add 'createdAt' and 'updatedAt' fields.
 });
 
 // create a model using schema definition.

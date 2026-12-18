@@ -6,14 +6,16 @@
 #   ___) |  __/ |   \ V /  __/ |   
 #  |____/ \___|_|    \_/ \___|_|                              
 #
+#
 # SERVER
 #
 # https://github.com/ayfantis53/mern-goalsetter/blob/master/server/Dockerfile
 
+
 ############################################################################################
-# Node Building Layer
-# This is a MINIMAL RUNTIME image to run Node project
-# For building Goals app backend on pipeline
+# Node Building Layer.
+# This is a MINIMAL RUNTIME image to run Node project.
+# For building Goals app backend on pipeline.
 ############################################################################################
 
 # Use the official Node.js runtime as the parent image.

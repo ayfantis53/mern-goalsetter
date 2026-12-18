@@ -1,3 +1,8 @@
+/**
+ * @fileoverview Routes for managing Goals resources.
+ * Base path: /api/goals
+ */
+
 // npm installs
 import express from 'express';
 
@@ -6,17 +11,21 @@ import protect from '../middleware/authMiddleware.js';
 import { getGoals, setGoal, updateGoal, deleteGoal } from '../controllers/goals.controller.js';
 
 
-/** -------------------------------------------------------------------------------------------
- *  All routes for Goals
- ** ----------------------------------------------------------------------------------------- */
-
 // create a new router object which is an isolated instance of middleware and routing functions.
 const router = express.Router();
 
-// READ routes.
+/**
+ * @route   GET /api/goals
+ * @desc    Fetch all goals.
+ * @access  Public
+ */
 router.route('/').get(protect, getGoals).post(protect, setGoal);
 
-// UPDATE routes.
+/**
+ * @route   DELETE /api/goals/:id
+ * @desc    Delete a goal permanently.
+ * @access  Public
+ */
 router.route('/:id').put(protect, updateGoal).delete(protect, deleteGoal);
 
 
