@@ -1,17 +1,17 @@
 // npm installs
-import { Provider       } from 'react-redux';
-import { BrowserRouter  } from "react-router";
+import { Provider } from 'react-redux';
+import { BrowserRouter } from "react-router";
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 // project imports
-import { store  } from '../../app/store.js';
+import { store } from '../../app/store.js';
 import { Header } from '../../components/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate Header Component functionality
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate Header Component rendering.
+// ============================================================================
 describe('|--------------------- header.test.js ---------------------|', () => {
 
   // -- Hook to render Header before each test.
@@ -42,9 +42,9 @@ describe('|--------------------- header.test.js ---------------------|', () => {
   
 });
 
-/** ----------------------------------------------------------------------------------------
- *  Validate Header Component functionality
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate Header Component functionality.
+// ============================================================================
 describe('|--------------------- header.test.js links ---------------------|', () => {
 
     // -- Hook to render Header before each test.

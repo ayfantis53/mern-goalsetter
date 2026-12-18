@@ -1,17 +1,17 @@
 // npm installs
-import { Provider      } from 'react-redux';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
-import userEvent         from '@testing-library/user-event';
+import userEvent from '@testing-library/user-event';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 // project imports
-import { store    } from '../../app/store.js';
+import { store } from '../../app/store.js';
 import { GoalForm } from '../../components/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate GoalForm Component rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate GoalForm Component rendering.
+// ============================================================================
 describe('|--------------------- goal-form.test.js render ---------------------|', () => {
 
     // -- Hook to render page before each test.

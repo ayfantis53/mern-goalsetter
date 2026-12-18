@@ -1,12 +1,13 @@
 // npm installs
-import { useState, useEffect      } from 'react';
+
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
+import { FaSignInAlt } from 'react-icons/fa';
 import { useSelector, useDispatch } from 'react-redux';
-import { toast                    } from 'react-toastify';
-import { FaSignInAlt              } from 'react-icons/fa';
-import { useNavigate              } from 'react-router';
 
 // project imports
-import { Spinner      } from '../components/__index.js';
+import { Spinner } from '../components/__index.js';
 import { login, reset } from '../actions/auth/authSlice';
 
 

@@ -1,17 +1,17 @@
 // npm installs
 import { Provider      } from 'react-redux';
 import { BrowserRouter } from 'react-router';
-import userEvent         from '@testing-library/user-event';
+import userEvent from '@testing-library/user-event';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 // project imports
-import { store    } from '../../app/store.js';
+import { store } from '../../app/store.js';
 import { Register } from '../../pages/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate Register Component rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate Register Component rendering.
+// ============================================================================ 
 describe('|--------------------- register-form.test.js render ---------------------|', () => {
 
     // -- Hook to render page before each test.

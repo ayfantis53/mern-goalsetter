@@ -1,7 +1,7 @@
 // npm installs
-import { useState    } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { toast       } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router';
 
 // project imports

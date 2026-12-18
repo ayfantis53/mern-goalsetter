@@ -1,7 +1,7 @@
 // npm installs
-import { Provider      } from 'react-redux';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
-import userEvent         from '@testing-library/user-event';
+import userEvent from '@testing-library/user-event';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 // project imports
@@ -9,9 +9,9 @@ import { store } from '../../app/store.js';
 import { Login } from '../../pages/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate Login Component rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate Login Component rendering.
+// ============================================================================
 describe('|--------------------- login-form.test.js render ---------------------|', () => {
 
     // -- Hook to render page before each test.

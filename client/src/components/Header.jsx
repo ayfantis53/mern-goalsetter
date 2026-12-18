@@ -1,7 +1,7 @@
 // npm installs
-import { useSelector, useDispatch }          from 'react-redux';
+import { Link, useNavigate } from 'react-router';
+import { useSelector, useDispatch } from 'react-redux';
 import { FaSignInAlt, FaSignOutAlt, FaUser } from 'react-icons/fa';
-import { Link, useNavigate }                 from 'react-router';
 
 // project imports
 import { logout, reset } from '../actions/auth/authSlice';

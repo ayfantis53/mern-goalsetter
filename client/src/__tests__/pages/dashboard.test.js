@@ -1,16 +1,16 @@
 // npm installs
-import { Provider       } from 'react-redux';
-import { BrowserRouter  } from 'react-router';
+import { Provider } from 'react-redux';
+import { BrowserRouter } from 'react-router';
 import { render, screen } from '@testing-library/react';
 
 // project imports
-import { store     } from '../../app/store.js';
+import { store } from '../../app/store.js';
 import { Dashboard } from '../../pages/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate Dashboard Component rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate Dashboard Component rendering.
+// ============================================================================
 describe('|--------------------- register-form.test.js render ---------------------|', () => {
 
     // -- Hook to render page before each test.

@@ -1,7 +1,7 @@
 // npm installs
 import '@testing-library/jest-dom'
-import { Provider       } from 'react-redux';
-import { BrowserRouter  } from 'react-router';
+import { Provider } from 'react-redux';
+import { BrowserRouter } from 'react-router';
 import { render, screen } from '@testing-library/react';
 
 // project imports
@@ -10,9 +10,9 @@ import { store } from '../app/store';
 import { Login, Register } from '../pages/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate App rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate App rendering.
+// ============================================================================ 
 describe('|--------------------- App.test.js ---------------------|',()=>{
   test('renders default page', () => {
     render(
