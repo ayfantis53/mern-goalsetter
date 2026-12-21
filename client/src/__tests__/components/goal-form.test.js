@@ -14,7 +14,9 @@ import { GoalForm } from '../../components/__index.js';
 // ============================================================================
 describe('|--------------------- goal-form.test.js render ---------------------|', () => {
 
+    // =====================
     // -- Hook to render page before each test.
+    // =====================
     beforeEach(async () => {
         // render page.
         render(
@@ -31,18 +33,24 @@ describe('|--------------------- goal-form.test.js render ---------------------|
         window.alert = () => {}; 
     });
 
+    // =====================
     // -- Hook to reset page after each test.
+    // =====================
     afterEach(() => {
         // restore the jsdom alert.
         window.alert = jsdomAlert;
     });
 
+    // =====================
     // -- Validate page renders correctly.
+    // =====================
     test('renders GoalForm page', () => {
         expect(screen.getByText("Goal")).toBeInTheDocument();
     });
 
+    // =====================
     // -- Validate inputs are empty.
+    // =====================
     test('Inputs Initially empty', () => { 
         // Find input fields.
         const goalInputElement = screen.getByLabelText("Goal");
@@ -50,7 +58,9 @@ describe('|--------------------- goal-form.test.js render ---------------------|
         expect(goalInputElement.value).toBe('');
     });
 
+    // =====================
     // -- Validate input "Goal" populates correctly.
+    // =====================
     test('Input populate correctly "Goal"', () => {
         // Find input fields.
         const goalInputElement = screen.getByLabelText("Goal");
@@ -60,7 +70,9 @@ describe('|--------------------- goal-form.test.js render ---------------------|
         expect(goalInputElement.value).toBe("NewGoal");
     });
 
+    // =====================
     // -- Add Goal button is responsive.
+    // =====================
     test('Validate "Add Goal" button is being called when pressed', () => {
         // Mock onSubmit button.
         const handleOnSubmitMock = jest.fn();
@@ -72,5 +84,5 @@ describe('|--------------------- goal-form.test.js render ---------------------|
         // Verify that button calls onsubmit.
         expect(handleOnSubmitMock).toHaveBeenCalled();
     });
-  
+    
 });

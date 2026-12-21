@@ -14,36 +14,48 @@ import { Login, Register } from '../pages/__index.js';
 // Validate App rendering.
 // ============================================================================ 
 describe('|--------------------- App.test.js ---------------------|',()=>{
+
+  // =====================
+  // -- Render the home page.
+  // =====================
   test('renders default page', () => {
     render(
-      <Provider store={store}>
+      <Provider store={ store }>
         <App />
       </Provider>
     );
+
     expect(screen.getByText(/GoalSetter/i)).toBeInTheDocument();
   });
   
+  // =====================
+  // -- Render the login page.
+  // =====================
   test('renders login page', () => {
     const pathname = '/login';
 
-    const { getByTestId} = render(
-      <Provider store={store}>
-        <BrowserRouter>
-          <Login location = {{pathname}}/>
-        </BrowserRouter>
-      </Provider>
+    const { getByTestId } = 
+      render(
+        <Provider store={ store }>
+          <BrowserRouter>
+            <Login location = {{ pathname }}/>
+          </BrowserRouter>
+        </Provider>
     );
 
     expect(getByTestId('login-display')).toHaveTextContent('Please Enter your Credentials');
   });
   
+  // =====================
+  // -- Render the register page.
+  // =====================
   test('renders register page', () => {
     const pathname = '/register';
 
     const { getByTestId} = render(
-      <Provider store={store}>
+      <Provider store={ store }>
         <BrowserRouter>
-          <Register location = {{pathname}}/>
+          <Register location = {{ pathname }}/>
         </BrowserRouter>
       </Provider>
     );

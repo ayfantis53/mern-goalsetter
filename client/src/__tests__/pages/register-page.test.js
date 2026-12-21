@@ -14,7 +14,9 @@ import { Register } from '../../pages/__index.js';
 // ============================================================================ 
 describe('|--------------------- register-form.test.js render ---------------------|', () => {
 
+    // =====================
     // -- Hook to render page before each test.
+    // =====================
     beforeEach(async () => {
         // render page.
         render(
@@ -31,18 +33,24 @@ describe('|--------------------- register-form.test.js render ------------------
         window.alert = () => {}; 
     });
 
+    // =====================
     // -- Hook to reset page after each test.
+    // =====================
     afterEach(() => {
         // restore the jsdom alert.
         window.alert = jsdomAlert;
     });
 
+    // =====================
     // -- Validate page renders correctly.
+    // =====================
     test('renders Register page', () => {
         expect(screen.getByText("Please create an Account")).toBeInTheDocument();
     });
 
+    // =====================
     // -- Validate inputs are empty.
+    // =====================
     test('Inputs Initially empty', () => { 
         // Find input fields.
         const nameInputElement       = screen.getByPlaceholderText("Enter your name");
@@ -57,7 +65,9 @@ describe('|--------------------- register-form.test.js render ------------------
         expect(confirmPwdInputElement.value).toBe('');
     });
 
+    // =====================
     // -- Validate input "name" populates correctly.
+    // =====================
     test('Input populate correctly "email"', () => {
         // Find input fields.
         const nameInputElement       = screen.getByPlaceholderText("Enter your name");
@@ -67,7 +77,9 @@ describe('|--------------------- register-form.test.js render ------------------
         expect(nameInputElement.value).toBe("testy-tester");
     });
 
+    // =====================
     // -- Validate input "email" populates correctly.
+    // =====================
     test('Input populate correctly "email"', () => {
         // Find input fields.
         const emailInputElement      = screen.getByPlaceholderText("Enter your email");
@@ -77,7 +89,9 @@ describe('|--------------------- register-form.test.js render ------------------
         expect(emailInputElement.value).toBe("test@testing.com");
     });
 
+    // =====================
     // -- Validate input "password" populates correctly.
+    // =====================
     test('Input populate correctly "password"', () => {
         // Find input fields.
         const pwdInputElement        = screen.getByPlaceholderText("Enter your password");
@@ -87,7 +101,9 @@ describe('|--------------------- register-form.test.js render ------------------
         expect(pwdInputElement.value).toBe("password");
     });
 
+    // =====================
     // -- Validate input "password2" populates correctly.
+    // =====================
     test('Input populate correctly "password2"', () => {
         // Find input fields.
         const confirmPwdInputElement = screen.getByPlaceholderText("Confirm password");
@@ -97,7 +113,9 @@ describe('|--------------------- register-form.test.js render ------------------
         expect(confirmPwdInputElement.value).toBe("password");
     });
 
+    // =====================
     // -- Add Goal button is responsive.
+    // =====================
     test('Validate "Add Goal" button is being called when pressed', () => {
         // Mock onSubmit button.
         const handleOnSubmitMock = jest.fn();
@@ -109,5 +127,5 @@ describe('|--------------------- register-form.test.js render ------------------
         // Verify that button calls onsubmit.
         expect(handleOnSubmitMock).toHaveBeenCalled();
     });
-  
+    
 });

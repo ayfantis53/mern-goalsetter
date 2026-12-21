@@ -8,7 +8,6 @@ import mongoose from "mongoose";
  * @property {string} user - The unique ID or username of the user who created the goal.
  * @property {string} text - The descriptive text or content of the goal entry.
  */
-// assign the Mongoose Schema constructor function and create a new schema object.
 const goalSchema = mongoose.Schema({
     user: {
         type:     mongoose.Schema.Types.ObjectId,

@@ -14,7 +14,9 @@ import { Login } from '../../pages/__index.js';
 // ============================================================================
 describe('|--------------------- login-form.test.js render ---------------------|', () => {
 
+    // =====================
     // -- Hook to render page before each test.
+    // =====================
     beforeEach(async () => {
         // render page.
         render(
@@ -31,18 +33,24 @@ describe('|--------------------- login-form.test.js render ---------------------
         window.alert = () => {}; 
     });
 
+    // =====================
     // -- Hook to reset page after each test.
+    // =====================
     afterEach(() => {
         // restore the jsdom alert.
         window.alert = jsdomAlert;
     });
 
+    // =====================
     // -- Validate page renders correctly.
+    // =====================
     test('renders Login page', () => {
         expect(screen.getByText("Please Enter your Credentials")).toBeInTheDocument();
     });
 
+    // =====================
     // -- Validate inputs are empty.
+    // =====================
     test('Inputs Initially empty', () => { 
         // Find input fields.
         const emailInputElement = screen.getByPlaceholderText("Enter your email");
@@ -53,7 +61,9 @@ describe('|--------------------- login-form.test.js render ---------------------
         expect(pwdInputElement.value).toBe('');
     });
 
+    // =====================
     // -- Validate input "email" populates correctly.
+    // =====================
     test('Input populate correctly "email"', () => {
         // Find input fields.
         const emailInputElement = screen.getByPlaceholderText("Enter your email");
@@ -63,7 +73,9 @@ describe('|--------------------- login-form.test.js render ---------------------
         expect(emailInputElement.value).toBe("test@testing.com");
     });
 
+    // =====================
     // -- Validate input "password" populates correctly.
+    // =====================
     test('Input populate correctly "password"', () => {
         // Find input fields.
         const pwdInputElement   = screen.getByPlaceholderText("Enter your password");
@@ -73,7 +85,9 @@ describe('|--------------------- login-form.test.js render ---------------------
         expect(pwdInputElement.value).toBe("password");
     });
 
+    // =====================
     // -- Add Login button is responsive.
+    // =====================
     test('Validate "Add Login" button is being called when pressed', () => {
         // Mock onSubmit button.
         const handleOnSubmitMock = jest.fn();
@@ -85,5 +99,5 @@ describe('|--------------------- login-form.test.js render ---------------------
         // Verify that button calls onsubmit.
         expect(handleOnSubmitMock).toHaveBeenCalled();
     });
-  
+    
 });

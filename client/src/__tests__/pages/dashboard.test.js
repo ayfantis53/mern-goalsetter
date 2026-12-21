@@ -13,7 +13,9 @@ import { Dashboard } from '../../pages/__index.js';
 // ============================================================================
 describe('|--------------------- register-form.test.js render ---------------------|', () => {
 
+    // =====================
     // -- Hook to render page before each test.
+    // =====================
     beforeEach(async () => {
         // render page.
         render(
@@ -25,11 +27,13 @@ describe('|--------------------- register-form.test.js render ------------------
         );
     });
 
+    // =====================
     // -- Validate page renders correctly.
+    // =====================
     test('renders Dashboard page', () => {
         expect(screen.getByText("Welcome")).toBeInTheDocument();
         expect(screen.getByText("Goals Dashboards")).toBeInTheDocument();
         expect(screen.getByText("You have NOT set any Goals!")).toBeInTheDocument();
     });
-  
+
 });
